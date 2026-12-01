@@ -1,4 +1,4 @@
-From 78878c7d68e1f334f8d798bf17c0be70a2498091 Mon Sep 17 00:00:00 2001
+From f96b5c98a369553dc603d54929de1dcdfe6f3edd Mon Sep 17 00:00:00 2001
 From: Mesh-LLM CI <ci@mesh-llm.local>
 Date: Thu, 29 Oct 2026 19:55:52 -0400
 Subject: [PATCH] skippy: report published layer inputs including head input
@@ -10,7 +10,7 @@ Subject: [PATCH] skippy: report published layer inputs including head input
  3 files changed, 104 insertions(+), 1 deletion(-)
 
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index 2657085306eae301b88dde6fa09f57c6e0cbf571..2bdbaed596961785e4915919ff33d969ec3a0b98 100644
+index 0b075886ed0c1379b15ff1b87636f0c2f0371cc3..ba162f3b800b1e36e62fe3b2e09fe599f707b080 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
 @@ -25,6 +25,7 @@
@@ -21,7 +21,7 @@ index 2657085306eae301b88dde6fa09f57c6e0cbf571..2bdbaed596961785e4915919ff33d969
  #include <stdexcept>
  #include <string>
  #include <unordered_map>
-@@ -1519,9 +1520,10 @@ void llama_context::set_embeddings_nextn(bool value, bool masked) {
+@@ -1489,9 +1490,10 @@ void llama_context::set_embeddings_nextn(bool value, bool masked) {
  }
  
  void llama_context::set_embeddings_layer_inp(uint32_t lid, bool enable) {
@@ -33,7 +33,7 @@ index 2657085306eae301b88dde6fa09f57c6e0cbf571..2bdbaed596961785e4915919ff33d969
  
      if (cparams.embeddings_layer_inp[lid] == enable) return;
      ++computation_generation;
-@@ -2278,6 +2280,7 @@ int llama_context::decode(const llama_batch_ext & batch_inp) {
+@@ -2248,6 +2250,7 @@ int llama_context::decode(const llama_batch_ext & batch_inp) {
  int llama_context::decode(
          const llama_batch_ext & batch_inp,
          const skippy_graph_build_inputs & graph_build_inputs) {
@@ -41,7 +41,7 @@ index 2657085306eae301b88dde6fa09f57c6e0cbf571..2bdbaed596961785e4915919ff33d969
      if (!memory) {
          LLAMA_LOG_DEBUG("%s: cannot decode batches with this context (calling encode() instead)\n", __func__);
          return encode(batch_inp, graph_build_inputs);
-@@ -3190,6 +3193,43 @@ bool llama_context::get_input_activation_frontier(std::vector<skippy_activation_
+@@ -3160,6 +3163,43 @@ bool llama_context::get_input_activation_frontier(std::vector<skippy_activation_
      return true;
  }
  
@@ -85,7 +85,7 @@ index 2657085306eae301b88dde6fa09f57c6e0cbf571..2bdbaed596961785e4915919ff33d969
  ggml_cgraph * llama_context::graph_reserve(uint32_t                          n_tokens,
                                             uint32_t                          n_seqs,
                                             uint32_t                          n_outputs,
-@@ -5133,6 +5173,10 @@ void llama_set_embeddings_layer_inp(llama_context * ctx, uint32_t lid, bool valu
+@@ -5103,6 +5143,10 @@ void llama_set_embeddings_layer_inp(llama_context * ctx, uint32_t lid, bool valu
      ctx->set_embeddings_layer_inp(lid, value);
  }
  

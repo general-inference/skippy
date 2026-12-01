@@ -1,4 +1,4 @@
-From 68e6dc5352663efd02a17830c3344b3c7d7c3f3d Mon Sep 17 00:00:00 2001
+From 502359cc78449e76240bbd366f3e772c8cceadb6 Mon Sep 17 00:00:00 2001
 From: James Dumay <james@generalinference.xyz>
 Date: Tue, 13 Oct 2026 22:06:42 +1100
 Subject: [PATCH] feat(skippy): realize admitted stages from live graphs
@@ -293,7 +293,7 @@ index b009d460d697246bb5c5e74125f4f3507e60fdc9..2cf5cc7fc398b31c4a4c2af474e6040b
      const llama_model * model = llama_get_model(ctx);
      const llama_vocab * vocab = llama_model_get_vocab(model);
 diff --git a/common/common.h b/common/common.h
-index 22724e81743642a35a35e7ff82ba46d7fac9cecc..4981afa922f87d9f344e44b17c2ece103472cbc4 100644
+index aa454944c98bd82f722f3b9ab231138016ff6638..6399fc66b73d2e9a9c4b7a103a7fe438d099fa5f 100644
 --- a/common/common.h
 +++ b/common/common.h
 @@ -43,7 +43,7 @@
@@ -305,7 +305,7 @@ index 22724e81743642a35a35e7ff82ba46d7fac9cecc..4981afa922f87d9f344e44b17c2ece10
      common_time_meas(int64_t & t_acc, bool disable = false);
      ~common_time_meas();
  
-@@ -303,7 +303,7 @@ struct common_params_sampling {
+@@ -304,7 +304,7 @@ struct common_params_sampling {
      bool backend_sampling = false;
  
      // print the parameters into a string
@@ -314,7 +314,7 @@ index 22724e81743642a35a35e7ff82ba46d7fac9cecc..4981afa922f87d9f344e44b17c2ece10
  };
  
  struct common_params_model {
-@@ -842,7 +842,7 @@ std::string string_repeat(const std::string & str, size_t n);
+@@ -843,7 +843,7 @@ std::string string_repeat(const std::string & str, size_t n);
  
  void string_replace_all(std::string & s, const std::string & search, const std::string & replace);
  
@@ -323,7 +323,7 @@ index 22724e81743642a35a35e7ff82ba46d7fac9cecc..4981afa922f87d9f344e44b17c2ece10
  
  template<class T>
  static std::vector<T> string_split(const std::string & str, char delim) {
-@@ -970,11 +970,11 @@ void fs_write_atomic(const std::filesystem::path & path, const std::string & dat
+@@ -971,11 +971,11 @@ void fs_write_atomic(const std::filesystem::path & path, const std::string & dat
  //
  
  // Auto-detect if colors can be enabled based on terminal and environment
@@ -338,7 +338,7 @@ index 22724e81743642a35a35e7ff82ba46d7fac9cecc..4981afa922f87d9f344e44b17c2ece10
  
  //
  // Model utils
-@@ -1206,13 +1206,13 @@ bool common_replay_last_token(struct llama_context * ctx, llama_token last_token
+@@ -1207,13 +1207,13 @@ bool common_replay_last_token(struct llama_context * ctx, llama_token last_token
  
  // tokenizes a string into a vector of tokens
  // should work similar to Python's `tokenizer.encode`
@@ -354,7 +354,7 @@ index 22724e81743642a35a35e7ff82ba46d7fac9cecc..4981afa922f87d9f344e44b17c2ece10
      const struct llama_vocab * vocab,
             const std::string & text,
                          bool   add_special,
-@@ -1220,12 +1220,12 @@ std::vector<llama_token> common_tokenize(
+@@ -1221,12 +1221,12 @@ std::vector<llama_token> common_tokenize(
  
  // tokenizes a token into a piece, optionally renders special/control tokens
  // should work similar to Python's `tokenizer.id_to_piece`
@@ -1528,10 +1528,10 @@ index e6f4be6a28a02287f47367342a2457d67e11f5ed..9b4c5a7dc59d5b7ebb60c6f2978224cb
 +    static void init(llama_batch_ext & batch_ext, const llama_batch & batch_inp, size_t n_embd_row = 0, bool activation_positions = false);
  };
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index 35308bf3eb300660f35e40bbd1fc797c7417159e..545347cd7a5775ed6e81badc30e0c47a43279228 100644
+index 6036978029b6ce7b4c0f2c706ca627211908c581..de79756f3b403b7fe05b79e01b234a8b7136a18c 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
-@@ -2214,7 +2214,9 @@ int llama_context::decode(const llama_batch_ext & batch_inp) {
+@@ -2184,7 +2184,9 @@ int llama_context::decode(const llama_batch_ext & batch_inp) {
          }
      }
  

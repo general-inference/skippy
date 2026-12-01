@@ -1,4 +1,4 @@
-From 7f43bd2ba1539a76c30d790f410aea336a11707c Mon Sep 17 00:00:00 2001
+From 1b2dfb92698793a8bbdff07b888d015923ebfc78 Mon Sep 17 00:00:00 2001
 From: Jared Wyles <jared.wyles@gmail.com>
 Date: Wed, 18 Nov 2026 20:03:10 +1100
 Subject: [PATCH] llama: reclaim released chunks before compaction copies rows

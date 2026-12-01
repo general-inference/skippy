@@ -1,4 +1,4 @@
-From 43e00e94929da1ab48dae0740b7bf509f414f5c4 Mon Sep 17 00:00:00 2001
+From 086b08eee0f7661a81608c583006f688ca1db1f6 Mon Sep 17 00:00:00 2001
 From: Virgile-pct <pourchetvirgile@gmail.com>
 Date: Wed, 21 Oct 2026 23:42:33 +0200
 Subject: [PATCH] skippy: record per-token logprobs while sampling

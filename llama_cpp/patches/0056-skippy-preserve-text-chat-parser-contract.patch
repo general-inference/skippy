@@ -1,4 +1,4 @@
-From ad5949bb6ae8a5e12078587bffb52d1d0021e549 Mon Sep 17 00:00:00 2001
+From 69b89bc69c2521161e728d704adeb3de57b598ea Mon Sep 17 00:00:00 2001
 From: Skippy CI <ci@skippy.local>
 Date: Wed, 25 Nov 2026 13:04:07 +1100
 Subject: [PATCH] skippy: keep the text chat bridge compatible with token-aware
@@ -14,7 +14,7 @@ Subject: [PATCH] skippy: keep the text chat bridge compatible with token-aware
  create mode 100644 tests/test-skippy-chat.cpp
 
 diff --git a/common/chat.cpp b/common/chat.cpp
-index c144697de6ee5b3485c7a60066bbbbec8bbd9e39..5a44cec445069f962c31b371ff6b7664512b32b9 100644
+index 2aef6e171142fa8d7a6a8ffe297e0b6c2035fd97..e3cc455503829bd965ad99995e86c448ca98d6d0 100644
 --- a/common/chat.cpp
 +++ b/common/chat.cpp
 @@ -391,6 +391,19 @@ common_chat_tool_choice common_chat_tool_choice_parse_oaicompat(const common_jso
@@ -38,7 +38,7 @@ index c144697de6ee5b3485c7a60066bbbbec8bbd9e39..5a44cec445069f962c31b371ff6b7664
      common_chat_templates_inputs inputs;
      inputs.reasoning_format = COMMON_REASONING_FORMAT_DEEPSEEK;
 diff --git a/common/chat.h b/common/chat.h
-index c799a04ee0990f452c46923413b5933d89d69011..41875db07e4a7a0b610005d64fce4c4d414fef80 100644
+index 4e9684b90962fe5fe25c064d08613c4f28a095ea..82c5332b910f06ed8a5ecdab0eb68b52ab416353 100644
 --- a/common/chat.h
 +++ b/common/chat.h
 @@ -486,6 +486,7 @@ const char *            common_reasoning_format_name(common_reasoning_format for

@@ -1,4 +1,4 @@
-From 2f48a26b7404a3f6c23b30161d9a338cb85e10d8 Mon Sep 17 00:00:00 2001
+From 18cd8b10db9ac965fbef477cfdb12b8f8f652ec8 Mon Sep 17 00:00:00 2001
 From: Skippy CI <ci@skippy.local>
 Date: Sat, 28 Nov 2026 09:10:53 +1100
 Subject: [PATCH] test: pass recurrent replay policy in state round trip

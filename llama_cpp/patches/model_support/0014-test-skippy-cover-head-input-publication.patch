@@ -1,4 +1,4 @@
-From f6cd476f77ac6a540e6f66bda6118e07e2765906 Mon Sep 17 00:00:00 2001
+From 804847b4048afbe9ff714353104255cdfe2efddc Mon Sep 17 00:00:00 2001
 From: Mesh-LLM CI <ci@mesh-llm.local>
 Date: Mon, 9 Nov 2026 09:20:42 +1100
 Subject: [PATCH] test(skippy): cover head-input publication and stage capture

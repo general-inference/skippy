@@ -1,4 +1,4 @@
-From 6c0921cf784408859f1be351a216a8f30b917b47 Mon Sep 17 00:00:00 2001
+From bfb94ef1ce9d87db603ff4444ac8a29a6690f94b Mon Sep 17 00:00:00 2001
 From: Jared Wyles <jared.wyles@gmail.com>
 Date: Thu, 5 Nov 2026 01:00:00 +1100
 Subject: [PATCH] skippy: sample a batch's requests concurrently
@@ -77,10 +77,10 @@ index 9321a210276735bd66baaf3fac66c17aec3b47a9..e17e72c3154184acc50b205442799487
          NAME skippy_generate_qwen3_fixture
          COMMAND skippy-model-fixture-generator
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index 26e1a100cc67977e07f6cc0793ad1d96d5b33624..8e53a0d5f3e8b6fe91ee2d105954316df0c4ed07 100644
+index ccf447e973c811765f4bd9076baa85c12d8ab1f5..ba1e97852e329aeae311e92609beece7624de9e0 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
-@@ -1020,8 +1020,26 @@ void llama_context::sched_reserve(const skippy_graph_build_inputs & graph_build_
+@@ -990,8 +990,26 @@ void llama_context::sched_reserve(const skippy_graph_build_inputs & graph_build_
              __func__, (t_end_us - t_start_us)/1000.0, ggml_backend_sched_get_n_copies(sched.get()));
  }
  
@@ -108,7 +108,7 @@ index 26e1a100cc67977e07f6cc0793ad1d96d5b33624..8e53a0d5f3e8b6fe91ee2d105954316d
          return;
      }
  
-@@ -3022,6 +3040,9 @@ bool llama_context::extract_layer_inputs(const llm_graph_result * res, size_t to
+@@ -2992,6 +3010,9 @@ bool llama_context::extract_layer_inputs(const llm_graph_result * res, size_t to
  }
  
  void llama_context::output_reorder() {

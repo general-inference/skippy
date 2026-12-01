@@ -1,4 +1,4 @@
-From 0bd715e4b351b6a11c4e156281714f490323be3c Mon Sep 17 00:00:00 2001
+From d76d7c9c4f18d365c663a534031a86ed0b4a7789 Mon Sep 17 00:00:00 2001
 From: Skippy contributors <ci@skippy.local>
 Date: Mon, 23 Nov 2026 13:51:35 +1100
 Subject: [PATCH] Skip clearing reclaimed KV chunks fully overwritten by raw

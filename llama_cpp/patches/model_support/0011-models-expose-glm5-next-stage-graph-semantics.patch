@@ -1,4 +1,4 @@
-From 723e9278c3c33c2e2eb901b0fd16691a1b3b313a Mon Sep 17 00:00:00 2001
+From e64cd373bba6de373b52343fde6ea5daf9c810b6 Mon Sep 17 00:00:00 2001
 From: Mesh-LLM CI <ci@mesh-llm.local>
 Date: Fri, 6 Nov 2026 10:37:22 -0800
 Subject: [PATCH] models: expose glm5-next stage graph semantics
@@ -42,7 +42,7 @@ index 2746e6bf87969a515b8f2bfb3994a3570073375c..41fc936e93d78accb11bc0dc1a9447e3
      target_include_directories(skippy-backend-sample-capacity PRIVATE .)
      target_compile_features(skippy-backend-sample-capacity PRIVATE cxx_std_17)
 diff --git a/src/models/glm5-next.cpp b/src/models/glm5-next.cpp
-index a2d67b164f9a7a95873563e8f7c70803eb83fc82..c2b4081518fe8102223e04afff80ae82d6c5adeb 100644
+index 1d8c8d7052e58a5e249c6adca93d2d3600ec4ea0..e8774067cb60b0e860bdc2e4afab7a8275e67bb0 100644
 --- a/src/models/glm5-next.cpp
 +++ b/src/models/glm5-next.cpp
 @@ -215,7 +215,7 @@ ggml_tensor * llama_model_glm5_next::graph::build_kda_conv1d(
@@ -365,10 +365,10 @@ index 4ee862411340737eaf63fe9bbd3e3268b444d413..0d1bbf6e729562f1ea075700522c740c
 +set_tests_properties(skippy_glm5_next_stage_layer_inputs PROPERTIES
 +    FIXTURES_REQUIRED contract-glm5-next-synthetic TIMEOUT 900)
 diff --git a/tests/test-llama-archs.cpp b/tests/test-llama-archs.cpp
-index 0e8c34acfc4439f3a0df0793922b7e19297d2188..a66d76a91a2061b35c6747e1b3c383d15efba168 100644
+index 01ed1781ea169e9316fb31b9bd61e62fcde2845f..c03edf281c0178fdc08d00e33e0fb8f2f2b7e39f 100644
 --- a/tests/test-llama-archs.cpp
 +++ b/tests/test-llama-archs.cpp
-@@ -2405,7 +2405,7 @@ int main(int argc, char ** argv) {
+@@ -2411,7 +2411,7 @@ int main(int argc, char ** argv) {
              if (dense_mtp_depth == 0) throw std::runtime_error("--dense-mtp-depth must be positive");
              auto gguf = get_gguf_ctx(arch,
                      arch == LLM_ARCH_STEP35 || arch == LLM_ARCH_MIMO2 || arch == LLM_ARCH_HY_V3 ||
@@ -377,7 +377,7 @@ index 0e8c34acfc4439f3a0df0793922b7e19297d2188..a66d76a91a2061b35c6747e1b3c383d1
                      0,
                      glm_dsa_indexshare_fixture::DEFAULT,
                      256, 8, false, 2 + dense_mtp_depth, 256);
-@@ -2436,6 +2436,13 @@ int main(int argc, char ** argv) {
+@@ -2442,6 +2442,13 @@ int main(int argc, char ** argv) {
              const std::array<bool, 3> recurrent = {model->hparams.is_recr(0), model->hparams.is_recr(1), false};
              gguf_set_arr_data(saver.gguf_ctx, saver.llm_kv(LLM_KV_ATTENTION_RECURRENT_LAYERS).c_str(),
                      GGUF_TYPE_BOOL, recurrent.data(), recurrent.size());

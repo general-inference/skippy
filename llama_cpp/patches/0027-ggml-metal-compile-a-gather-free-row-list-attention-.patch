@@ -1,4 +1,4 @@
-From 329a5234e153a812e9a18ec1c0799708f764f898 Mon Sep 17 00:00:00 2001
+From f79ccb55cfbb9ce1764ee61bc3dd5f9e5431de60 Mon Sep 17 00:00:00 2001
 From: Jared Wyles <jared.wyles@gmail.com>
 Date: Sun, 8 Nov 2026 10:55:48 +1100
 Subject: [PATCH] ggml-metal: compile a gather-free row-list attention variant
@@ -23,10 +23,10 @@ Claude-Session: https://claude.ai/code/session_01QA3dWey3RBtBgDz1Tery9Y
  4 files changed, 38 insertions(+), 7 deletions(-)
 
 diff --git a/ggml/src/ggml-metal/ggml-metal-device.cpp b/ggml/src/ggml-metal/ggml-metal-device.cpp
-index c3d4f8ef585a865b87a90c6a4c2744feb23440f2..77dbbe7a04cf21f354c8955a93bb5db979bb1526 100644
+index 7f3cb70b05c08a394d8a40952a330623cd511762..9ef60d6c86bdab38f9789e63438a5c39c41bcb84 100644
 --- a/ggml/src/ggml-metal/ggml-metal-device.cpp
 +++ b/ggml/src/ggml-metal/ggml-metal-device.cpp
-@@ -2085,6 +2085,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
+@@ -2089,6 +2089,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
          bool    has_kvpad,
          bool    has_sparse,
          bool    has_rows,
@@ -34,7 +34,7 @@ index c3d4f8ef585a865b87a90c6a4c2744feb23440f2..77dbbe7a04cf21f354c8955a93bb5db9
          int32_t nqpsg,
          int32_t ne,
          int32_t nsg,
-@@ -2114,7 +2115,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
+@@ -2118,7 +2119,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
              dv,
              qne_suffix);
  
@@ -43,7 +43,7 @@ index c3d4f8ef585a865b87a90c6a4c2744feb23440f2..77dbbe7a04cf21f354c8955a93bb5db9
              base,
              has_mask,
              has_sinks,
-@@ -2123,6 +2124,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
+@@ -2127,6 +2128,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
              has_kvpad,
              has_sparse,
              has_rows,
@@ -51,7 +51,7 @@ index c3d4f8ef585a865b87a90c6a4c2744feb23440f2..77dbbe7a04cf21f354c8955a93bb5db9
              ns10,
              ns20,
              nsg, nwg);
-@@ -2138,6 +2140,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
+@@ -2142,6 +2144,7 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
          ggml_metal_cv_set_bool(cv, has_kvpad,  FC_FLASH_ATTN_EXT_VEC + 4);
          ggml_metal_cv_set_bool(cv, has_sparse, FC_FLASH_ATTN_EXT_VEC + 5);
          ggml_metal_cv_set_bool(cv, has_rows,   FC_FLASH_ATTN_EXT_VEC + 6);
@@ -72,10 +72,10 @@ index 009b4ce2ef4dc9757a061d0e7784a2395c4a0a43..2bbead4b54ccde59ed531fff960277ec
          int32_t ne,
          int32_t nsg,
 diff --git a/ggml/src/ggml-metal/ggml-metal-ops.cpp b/ggml/src/ggml-metal/ggml-metal-ops.cpp
-index 81b6237acf5a98219017c764ce08a46e93ddcd8b..9d177288dc3f3657bfbe8b7193e1f7325628b1fc 100644
+index 162d53733b78dcc7018999f1cc0ce72b19d6593a..5d227470d506ac0477483587c5948c9675efc0db 100644
 --- a/ggml/src/ggml-metal/ggml-metal-ops.cpp
 +++ b/ggml/src/ggml-metal/ggml-metal-ops.cpp
-@@ -3685,6 +3685,25 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
+@@ -3701,6 +3701,25 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
      GGML_ASSERT(!has_rows || ne11_attn % OP_FLASH_ATTN_EXT_NCPSG == 0);
      GGML_ASSERT(!has_rows || ne11_attn % OP_FLASH_ATTN_EXT_VEC_NCPSG == 0);
  
@@ -101,7 +101,7 @@ index 81b6237acf5a98219017c764ce08a46e93ddcd8b..9d177288dc3f3657bfbe8b7193e1f732
      float scale;
      float max_bias;
      float logit_softcap;
-@@ -4282,7 +4301,7 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
+@@ -4298,7 +4317,7 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
  
          auto fa_vec_smem = [&](int64_t nsg, int32_t nqptg) -> size_t {
              const size_t smem_half = (size_t) (dk_pad + 4*ncpsg + 2*dv_pad)*nqptg*nsg;
@@ -110,7 +110,7 @@ index 81b6237acf5a98219017c764ce08a46e93ddcd8b..9d177288dc3f3657bfbe8b7193e1f732
          };
  
          int64_t nsg = 1;
-@@ -4363,7 +4382,7 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
+@@ -4379,7 +4398,7 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
              /*.n_kv_max_padded =*/ n_kv_max_padded,
          };
  

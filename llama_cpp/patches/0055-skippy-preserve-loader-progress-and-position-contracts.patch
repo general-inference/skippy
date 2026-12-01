@@ -1,4 +1,4 @@
-From 312d12aebbb0d73645ca3c87234e204237b5bdb6 Mon Sep 17 00:00:00 2001
+From 210406a04b94224cefc32a1b597137013f117a47 Mon Sep 17 00:00:00 2001
 From: Skippy CI <ci@skippy.local>
 Date: Wed, 25 Nov 2026 11:11:17 +1100
 Subject: [PATCH] skippy: preserve loader, sampling and position contracts
@@ -31,10 +31,10 @@ index fc5dcd3894938bfe35a9957d8295b95ba93a4910..6f8a934844112295a656a7bd33f7326d
  
  enum skippy_kv_page_codec {
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index 706b35ce07d944745076181e4ceee66ddb186b63..5d106837bf2cd451fa5f2339ebb7dcf128577a8d 100644
+index be038e98904a787958ea4d2495c423ade4819317..3b02a8b5f1c289de6f637f9789194c1a17be166d 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
-@@ -2427,11 +2427,6 @@ int llama_context::decode(
+@@ -2397,11 +2397,6 @@ int llama_context::decode(
  
      GGML_ASSERT((cparams.causal_attn || cparams.n_ubatch >= n_tokens_all) && "non-causal attention requires n_ubatch >= n_tokens");
  
@@ -46,7 +46,7 @@ index 706b35ce07d944745076181e4ceee66ddb186b63..5d106837bf2cd451fa5f2339ebb7dcf1
      // TODO: this clear of the buffer can easily be forgotten - need something better
      // sync first so any in-flight async copies into embd_seq complete before it is freed
      if (!embd_seq.empty()) {
-@@ -2441,6 +2436,12 @@ int llama_context::decode(
+@@ -2411,6 +2406,12 @@ int llama_context::decode(
      output_swaps.clear();
      embd_batch_idxs.clear();
  
@@ -59,7 +59,7 @@ index 706b35ce07d944745076181e4ceee66ddb186b63..5d106837bf2cd451fa5f2339ebb7dcf1
      sched_reserve(graph_build_inputs);
  
      bool did_optimize = false;
-@@ -5076,7 +5077,7 @@ llama_context * llama_init_from_model_with_graph_inputs(
+@@ -5046,7 +5047,7 @@ llama_context * llama_init_from_model_with_graph_inputs(
      }
  
      if (params.ctx_type == LLAMA_CONTEXT_TYPE_MTP &&

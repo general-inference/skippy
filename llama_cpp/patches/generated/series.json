@@ -1,5 +1,5 @@
 {
-  "full_patch_sha256": "c198eae0c4308d3f12b3d0390e7e27169585d98dfb8da4264a36015879ba8c03",
+  "full_patch_sha256": "d2eb8d6d5b7460af03dfec8b78a956a277fbdbda782b6555f09c200d665d6576",
   "generator_version": "0.5.0",
   "schema_version": 1,
   "shards": [
@@ -101,7 +101,7 @@
         "mistral4"
       ],
       "file": "0010-family-deepseek2--glm47-flash--mistral4.patch",
-      "sha256": "983fff9076385f737d9caa2117edd37440fdd9844770023befdaf954da9da7fd",
+      "sha256": "61fa36900eaac726cc3103b4a52f6bebb0e1d1f4def29903aba35b9c3ed1be55",
       "sources": [
         "src/models/deepseek2.cpp"
       ]
@@ -121,7 +121,7 @@
         "deepseek4"
       ],
       "file": "0012-family-deepseek4.patch",
-      "sha256": "365cdae66813fe979ae04fffcdd5a82a70f2b7adaae53b0accc750085be8aa96",
+      "sha256": "225ce1783891d884019a9a1a6756867035490410ace360eb474ed57af3f14334",
       "sources": [
         "src/models/deepseek4.cpp",
         "src/models/dflash.cpp"
@@ -232,7 +232,7 @@
         "gemma4"
       ],
       "file": "0023-family-gemma4.patch",
-      "sha256": "58707788c1fbbb9d27cf40038a915581e5bc85ce9007b1dbee8e21def987b5c7",
+      "sha256": "c8d91071709b5584a6f8e8b5695f062a720bb38be6550178d6bf35cd3f7f404a",
       "sources": [
         "src/models/gemma4.cpp"
       ]
@@ -478,7 +478,7 @@
         "olmo2"
       ],
       "file": "0047-family-llama--olmo2.patch",
-      "sha256": "6f7e9bbb650b6f055a95c994ddba80828dd42b1149d8231ac0aafc5032774b6d",
+      "sha256": "7eb7ddde09f67948dd31c04990914ac240195731691a5a22ea09f7836f246360",
       "sources": [
         "src/models/olmo2.cpp"
       ]
@@ -742,7 +742,7 @@
         "qwen4exp"
       ],
       "file": "0073-family-qwen4exp.patch",
-      "sha256": "596c27f0b4bc7753cf333609b7d7f3880045824d7a22596c7996c583452f3fd9",
+      "sha256": "bdb46b5c72cb5428afba109dbe952dc805c9ea32ea56e4222cc4c03514f20d8b",
       "sources": [
         "src/models/qwen4exp.cpp"
       ]
@@ -821,7 +821,7 @@
     {
       "families": [],
       "file": "0081-family-unmapped.patch",
-      "sha256": "6b8d3bd66b1fd5ede7d8863c90667192c5d35f15e32d793db3e0dfe69db93fb2",
+      "sha256": "65f7811db0b66b8a260fb029760c38080426e5fcc948344936ee4a39d9c4963b",
       "sources": [
         "src/models/arctic.cpp",
         "src/models/baichuan.cpp",
@@ -866,6 +866,7 @@
         "src/models/llada.cpp",
         "src/models/maion-coder.cpp",
         "src/models/maple.cpp",
+        "src/models/minicpm5-moe.cpp",
         "src/models/minimax-01.cpp",
         "src/models/mistral-large4.cpp",
         "src/models/modern-bert.cpp",

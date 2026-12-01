@@ -1,4 +1,4 @@
-From d3b11fb9480b6581f96f4a616064c9294c121b6b Mon Sep 17 00:00:00 2001
+From b8814dc5f645c4789fd247c0d0fc9789b3451203 Mon Sep 17 00:00:00 2001
 From: Mesh-LLM CI <ci@mesh-llm.local>
 Date: Fri, 6 Nov 2026 10:38:07 -0800
 Subject: [PATCH] models: expose Metis16 delegated pass layers
@@ -200,10 +200,10 @@ index 443daf11684bce438f921048b1071b9d1e617f38..2010594bce83d259d26b60fdc034dd6a
          // end of the pass: one more memory read, the depth head, and an entry recording where the pass left the token
          ggml_tensor * retrieved = mem_read(model, &x);
 diff --git a/src/models/models.h b/src/models/models.h
-index 8a81ae121532dcdea41574503b4ca2188405d59c..3a250b2b708945aeedd49842f2163b711dde382b 100644
+index 3d9becd370eb2ecf8173ee4770cef6a98c24b566..62c6ab5e62a5e67cb2853fb0ee4dd9d151ca74d6 100644
 --- a/src/models/models.h
 +++ b/src/models/models.h
-@@ -1981,6 +1981,9 @@ struct llama_model_metis16 : public llama_model_base {
+@@ -1983,6 +1983,9 @@ struct llama_model_metis16 : public llama_model_base {
  
      struct graph : public llm_build_mamba_base {
          graph(const llm_graph_params & params);
