@@ -174,6 +174,23 @@
       },
       "max_draft_tokens": 5,
       "backends": "not-metal"
+    },
+    {
+      "target": {
+        "architecture": "inkling2_loop",
+        "layer_count": 48,
+        "embedding_length": 2304,
+        "expert_count": 128
+      },
+      "draft": {
+        "repo": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+        "revision": "bb3f8842fbaa865e000796de404d737b604b2728",
+        "file": "dspark-Inkling-2-Mini-Q8_0.gguf",
+        "sha256": "86d8b9cfa7a9b62e313b9063240b36b010926409c64f69c74c8d8840de52743f",
+        "bytes": 404128384
+      },
+      "max_draft_tokens": 7,
+      "backends": "metal"
     }
   ]
 }
