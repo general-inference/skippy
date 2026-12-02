@@ -7,6 +7,8 @@ use super::{
 use std::io::{Seek, SeekFrom};
 use std::path::Path;
 
+mod loop_layers;
+
 /// Scan structural metadata from the declared architecture's KV namespace.
 /// Reads only the header, never tensor data; malformed or missing architecture
 /// metadata returns `None`. KV ordering cannot change namespace selection.
@@ -24,6 +26,7 @@ pub fn scan_gguf_compact_meta(path: &Path) -> Option<GgufCompactMeta> {
         ..GgufCompactMeta::default()
     };
     let mut tokenizer_tokens = None;
+    let mut loop_layers = loop_layers::LoopLayers::default();
     for _ in 0..n_kv {
         let key = read_gguf_string(&mut reader).ok()?;
         let value_type = GgufType::from_u32(read_u32(&mut reader).ok()?)?;
@@ -47,7 +50,11 @@ pub fn scan_gguf_compact_meta(path: &Path) -> Option<GgufCompactMeta> {
             }
             _ => match key.split_once('.') {
                 Some((namespace, field)) if namespace == meta.architecture => {
-                    read_structural_field(&mut reader, value_type, field, &mut meta)?;
+                    if namespace == "inkling2_loop" && field.starts_with("loop.") {
+                        loop_layers.read(&mut reader, value_type, field)?;
+                    } else {
+                        read_structural_field(&mut reader, value_type, field, &mut meta)?;
+                    }
                 }
                 _ => skip_gguf_value(&mut reader, value_type).ok()?,
             },
@@ -60,6 +67,9 @@ pub fn scan_gguf_compact_meta(path: &Path) -> Option<GgufCompactMeta> {
             tokenizer_tokens.map_or(0, |count| u32::try_from(count).unwrap_or(u32::MAX));
     }
     derive_attention_widths(&mut meta);
+    if meta.architecture == "inkling2_loop" {
+        loop_layers.expand(&mut meta)?;
+    }
     Some(meta)
 }
 
@@ -223,9 +233,13 @@ mod tests {
     }
 
     fn architecture(bytes: &mut Vec<u8>) {
+        named_architecture(bytes, "future");
+    }
+
+    fn named_architecture(bytes: &mut Vec<u8>, name: &str) {
         string(bytes, "general.architecture");
         bytes.extend_from_slice(&(GgufType::String as u32).to_le_bytes());
-        string(bytes, "future");
+        string(bytes, name);
     }
 
     /// Parallel tests share the temp dir and macOS clocks tick in microseconds,
@@ -240,13 +254,21 @@ mod tests {
         fields: &[(&str, u32)],
         architecture_first: Option<bool>,
     ) -> Option<GgufCompactMeta> {
+        named_metadata(fields, architecture_first, "future")
+    }
+
+    fn named_metadata(
+        fields: &[(&str, u32)],
+        architecture_first: Option<bool>,
+        name: &str,
+    ) -> Option<GgufCompactMeta> {
         let mut bytes = b"GGUF".to_vec();
         bytes.extend_from_slice(&3u32.to_le_bytes());
         bytes.extend_from_slice(&0u64.to_le_bytes());
         let count = fields.len() + usize::from(architecture_first.is_some());
         bytes.extend_from_slice(&(count as u64).to_le_bytes());
         if architecture_first == Some(true) {
-            architecture(&mut bytes);
+            named_architecture(&mut bytes, name);
         }
         for (key, value) in fields {
             string(&mut bytes, key);
@@ -254,7 +276,7 @@ mod tests {
             bytes.extend_from_slice(&value.to_le_bytes());
         }
         if architecture_first == Some(false) {
-            architecture(&mut bytes);
+            named_architecture(&mut bytes, name);
         }
         let unique = unique_suffix();
         let path = std::env::temp_dir().join(format!("gguf-namespace-{unique}.gguf"));
@@ -289,6 +311,28 @@ mod tests {
         let result = scan_gguf_compact_meta(&path);
         std::fs::remove_file(path).unwrap();
         result
+    }
+
+    #[test]
+    fn inkling_header_uses_executed_depth_for_cache_and_draft_features() {
+        let fields = [
+            ("inkling2_loop.block_count", 24),
+            ("inkling2_loop.loop.start", 6),
+            ("inkling2_loop.loop.end", 18),
+            ("inkling2_loop.loop.count", 3),
+            ("inkling2_loop.attention.head_count_kv", 8),
+            ("inkling2_loop.attention.key_length", 128),
+            ("inkling2_loop.attention.value_length", 128),
+        ];
+        for architecture_first in [true, false] {
+            let meta = named_metadata(&fields, Some(architecture_first), "inkling2_loop")
+                .expect("loop header scans regardless of KV order");
+            assert_eq!(meta.executable_layer_count(), Some(48));
+            assert_eq!(
+                super::super::GgufKvCacheQuant::F16.kv_cache_bytes_per_token(&meta),
+                Some(48 * 8 * 128 * 2 * 2)
+            );
+        }
     }
 
     #[test]

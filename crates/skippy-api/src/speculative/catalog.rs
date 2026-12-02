@@ -14,7 +14,7 @@ use super::DraftProvenance;
 pub const DFLASH_PAIRING_INDEX_REPO: &str = "meshllm/dflash-pairings";
 /// SHA-256 of the shipped index bytes, also used as the Hub filename.
 pub const DFLASH_PAIRING_INDEX_SHA256: &str =
-    "d3c66d8d895b504538a0c5f3e75caef1b95324543aaeb98a628feff9464d1e11";
+    "b7ac85336ff212df78457adaf0e87fbbb8e348e849f1d96d0369f47dbfcbc756";
 const BOOTSTRAP: &[u8] = include_bytes!("../../data/dflash-pairings/index.json");
 
 static BOOTSTRAP_INDEX: LazyLock<DFlashPairingIndex> = LazyLock::new(|| {
