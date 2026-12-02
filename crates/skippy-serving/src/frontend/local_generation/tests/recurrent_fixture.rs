@@ -157,6 +157,7 @@ pub(super) fn recurrent_test_backend_with_lanes(
         IterationScheduler::new(runtime.clone(), &config, 1, true, None, telemetry.clone())?;
     let runtime_lane_admission = runtime.lock().unwrap().lane_admission();
     let backend = StageOpenAiBackend {
+        speech_voices: Default::default(),
         runtime: runtime.clone(),
         model: LoadedModel::from_runtime(&runtime),
         runtime_lane_admission,

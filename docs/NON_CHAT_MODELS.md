@@ -27,3 +27,13 @@ oracle evidence is a failure; it is not converted into a passing skip.
 See [`skippy-inference-api`](../crates/skippy-inference-api/README.md) for the
 HTTP contracts and [`skippy-serving`](../crates/skippy-serving/README.md) for
 runtime ownership.
+
+## Named reference voices
+
+Embedded hosts can populate `InferenceOptions.speech_voices` with
+`SpeechVoices::new(clips, default_voice)`. Each clip is encoded WAV, MP3, or FLAC
+and its key is the `voice` value accepted by `/v1/audio/speech`. The reserved
+`default` request selects the configured default clip, or the model's built-in
+speaker when none is configured. Unknown names fail validation. Status exposes
+voice names, never the reference bytes; the native speech projector encodes the
+selected clip when generating audio.

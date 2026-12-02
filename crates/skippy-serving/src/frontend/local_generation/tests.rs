@@ -198,6 +198,7 @@ fn local_generation_signal_window_uses_configured_value() {
     let runtime_lane_admission = runtime.lock().unwrap().lane_admission();
     let model = LoadedModel::from_runtime(&runtime);
     let backend = StageOpenAiBackend {
+        speech_voices: Default::default(),
         runtime,
         model,
         runtime_lane_admission,
@@ -719,6 +720,7 @@ fn local_generation_eventually_delivers_receipts_and_cleanup_survives_sink_error
         IterationScheduler::new(runtime.clone(), &config, 1, true, None, telemetry.clone())?;
     let runtime_lane_admission = runtime.lock().unwrap().lane_admission();
     let backend = StageOpenAiBackend {
+        speech_voices: Default::default(),
         runtime: runtime.clone(),
         model: LoadedModel::from_runtime(&runtime),
         runtime_lane_admission,
